@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center text-success mb-4">
+  Welcome to the Customer Dashboard
+</h2>
+
+<div class="food-grid">
+  {% for food in foods %}
+    <div class="food-card">
+      <img src="{{ food.image_url }}" class="img-fluid rounded mb-3">
+      <h5>{{ food.name }}</h5>
+      <p>Price: ₹{{ food.price }}</p>
+
+      <form method="POST" action="{{ url_for('place_order') }}">
+        <input type="hidden" name="food_name" value="{{ food.name }}">
+        <input type="hidden" name="price" value="{{ food.price }}">
+        <button type="submit" class="btn btn-success w-100">
+          Order Now
+        </button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

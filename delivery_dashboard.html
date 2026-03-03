@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center text-info">
+  Delivery Partner Dashboard
+</h2>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Food</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.food_name }}</td>
+      <td>₹{{ order.price }}</td>
+      <td>{{ order.status }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('mark_as_delivered') }}">
+          <input type="hidden" name="order_id" value="{{ order._id }}">
+          <button type="submit" class="btn btn-success">
+            Mark as Delivered
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

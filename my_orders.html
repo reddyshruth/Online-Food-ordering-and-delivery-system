@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-center text-primary mb-4">My Orders</h2>
+
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Food</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Address</th>
+      <th>Phone</th>
+      <th>Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if orders %}
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.food_name }}</td>
+        <td>₹{{ order.price }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.address }}</td>
+        <td>{{ order.phone }}</td>
+        <td>{{ order.location }}</td>
+      </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td colspan="6" class="text-center">
+          You have no orders yet.
+        </td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>
+
+{% endblock %}
